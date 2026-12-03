@@ -81,7 +81,7 @@ UUID 앞 8자리를 사용해 URL을 짧게 했고, `room_code`에 UNIQUE를 걸
 - 닉네임만으로 구분하므로 타인 이름으로 덮어쓰기 가능 → 서버 발급 토큰 쿠키로 검증
 - 드래그 시 날짜 수만큼 요청이 가므로 batch API로 개선
 
-## 실행 방법
+<!--## 실행 방법
 
 1. MySQL에 DB 생성
 
@@ -96,7 +96,7 @@ CREATE DATABASE orangedb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```bash
 ./mvnw spring-boot:run
 ```
-
+-->
 4. 브라우저에서 `http://localhost:8081` 접속
 
 ## 트러블슈팅
