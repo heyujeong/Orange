@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange - 방 생성 완료</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1 class="logo">🍊 Orange</h1>
+    </header>
+
+    <div class="created-box">
+
+        <div class="success-icon">✅</div>
+        <h2>방이 생성됐어요!</h2>
+
+        <!-- th:text: 서버에서 전달한 room.title 출력 -->
+        <p class="room-title" th:text="${room.title}"></p>
+
+        <!-- 공유 링크 표시 + 복사 버튼 -->
+        <div class="share-box">
+            <label>공유 링크</label>
+            <div class="share-link-row">
+                <!--
+                    th:value: 서버에서 전달한 shareLink를 input에 세팅
+                    readonly: 직접 수정 불가
+                -->
+                <input type="text"
+                       id="shareLink"
+                       th:value="${'http://localhost:8080' + shareLink}"
+                       readonly>
+                <button type="button" class="btn-copy" onclick="copyLink()">복사</button>
+            </div>
+        </div>
+
+        <!-- 방 입장 버튼 -->
+        <a th:href="@{'/room/' + ${room.roomCode}}" class="btn-primary">내 달력 작성하러 가기</a>
+
+        <!-- 결과 확인 링크 -->
+        <a th:href="@{'/room/' + ${room.roomCode} + '/result'}" class="btn-secondary">결과 확인하기</a>
+
+    </div>
+
+</div>
+
+<script>
+    /**
+     * 공유 링크 클립보드 복사
+     * navigator.clipboard.writeText: 현대적인 클립보드 API
+     */
+    function copyLink() {
+        const linkInput = document.getElementById('shareLink');
+        navigator.clipboard.writeText(linkInput.value)
+            .then(() => alert('링크가 복사됐어요! 친구들에게 공유하세요 🎉'))
+            .catch(() => {
+                // 구형 브라우저 대응
+                linkInput.select();
+                document.execCommand('copy');
+                alert('링크가 복사됐어요!');
+            });
+    }
+</script>
+
+</body>
+</html>

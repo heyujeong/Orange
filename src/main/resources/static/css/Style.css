@@ -1,0 +1,542 @@
+/* ===================================
+   Orange 프로젝트 전체 스타일시트
+   =================================== */
+
+/* CSS 변수 (색상 시스템) */
+:root {
+    --color-primary:     #f97316;   /* 오렌지 - 브랜드 컬러 */
+    --color-available:   #22c55e;   /* 초록 - 가능 */
+    --color-unavailable: #ef4444;   /* 빨강 - 불가능 */
+    --color-none:        #f3f4f6;   /* 회색 - 미선택 */
+    --color-bg:          #fff7ed;   /* 연한 오렌지 배경 */
+    --color-text:        #1f2937;   /* 기본 텍스트 */
+    --color-border:      #e5e7eb;
+    --radius:            12px;
+    --shadow:            0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* 기본 리셋 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+/* ===================================
+   레이아웃 컨테이너
+   =================================== */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+/* ===================================
+   헤더
+   =================================== */
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.room-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 8px;
+    color: var(--color-text);
+}
+
+.nickname-display {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* ===================================
+   닉네임 입력 모달
+   =================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;                        /* top/right/bottom/left 모두 0 */
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.modal h2 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.modal p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.modal input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.modal input:focus {
+    border-color: var(--color-primary);
+}
+
+/* ===================================
+   폼 (방 생성)
+   =================================== */
+.create-form {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--color-primary);
+}
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-range input {
+    flex: 1;
+}
+
+.date-separator {
+    color: #9ca3af;
+    font-weight: bold;
+}
+
+/* ===================================
+   버튼
+   =================================== */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background: #ea6c05;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #fff;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #fff7ed;
+}
+
+/* ===================================
+   방 생성 완료 페이지
+   =================================== */
+.created-box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.success-icon {
+    font-size: 3rem;
+}
+
+.share-box {
+    text-align: left;
+}
+
+.share-box label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.share-link-row {
+    display: flex;
+    gap: 8px;
+}
+
+.share-link-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #6b7280;
+    outline: none;
+    background: #f9fafb;
+}
+
+.btn-copy {
+    padding: 10px 16px;
+    background: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ===================================
+   모드 선택 버튼 바
+   =================================== */
+.mode-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.mode-label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.mode-btn-group {
+    display: flex;
+    gap: 10px;
+}
+
+.mode-btn {
+    padding: 10px 28px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #f9fafb;
+    color: #6b7280;
+    transition: all 0.2s;
+}
+
+/* 가능 버튼 활성화 */
+.available-btn.active {
+    background: var(--color-available);
+    border-color: var(--color-available);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(34,197,94,0.3);
+}
+
+/* 불가능 버튼 활성화 */
+.unavailable-btn.active {
+    background: var(--color-unavailable);
+    border-color: var(--color-unavailable);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(239,68,68,0.3);
+}
+
+.mode-hint {
+    font-size: 0.78rem;
+    color: #9ca3af;
+}
+
+/* ===================================
+   달력 공통 스타일
+   =================================== */
+.month-section {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.month-title {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--color-primary);
+}
+
+/* 요일 헤더 행 (7열 그리드) */
+.calendar-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 4px;
+}
+
+.calendar-header-cell {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #9ca3af;
+    padding: 4px 0;
+}
+
+/* 날짜 그리드 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+/* 날짜 셀 기본 스타일 */
+.calendar-cell {
+    aspect-ratio: 1;              /* 정사각형 유지 */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    font-size: 0.85rem;
+    position: relative;
+    background: var(--color-none);
+}
+
+.calendar-cell:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+/* 빈 칸 (월 시작 전 오프셋) */
+.calendar-cell.blank {
+    cursor: default;
+    background: transparent;
+}
+
+.calendar-cell.blank:hover {
+    transform: none;
+}
+
+/* 상태별 색상 */
+.calendar-cell.available {
+    background: var(--color-available);
+    color: #fff;
+}
+
+.calendar-cell.unavailable {
+    background: var(--color-unavailable);
+    color: #fff;
+}
+
+.calendar-cell.none {
+    background: var(--color-none);
+    color: var(--color-text);
+}
+
+.day-number {
+    font-weight: 600;
+}
+
+/* ===================================
+   결과 달력 전용 스타일
+   =================================== */
+.result-cell {
+    cursor: default;  /* 결과 달력은 클릭 불가 */
+}
+
+.result-cell:hover {
+    transform: none;
+}
+
+/* 가능 비율별 색상 */
+.result-high { background: #86efac; color: #14532d; }   /* 70% 이상 - 진한 초록 */
+.result-mid  { background: #fde68a; color: #78350f; }   /* 40~69% - 주황 */
+.result-low  { background: #fca5a5; color: #7f1d1d; }   /* 40% 미만 - 빨강 */
+.result-none { background: var(--color-none); color: #9ca3af; }
+
+/* 가능 인원 수 뱃지 */
+.result-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* ===================================
+   결과 테이블
+   =================================== */
+.result-table-wrapper {
+    margin-top: 24px;
+}
+
+.table-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+}
+
+.result-table th {
+    background: var(--color-primary);
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.result-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.result-table tr:last-child td {
+    border-bottom: none;
+}
+
+.count-available   { color: var(--color-available); font-weight: 700; }
+.count-unavailable { color: var(--color-unavailable); font-weight: 700; }
+
+/* 비율 바 (progress bar) */
+.ratio-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ratio-fill {
+    height: 8px;
+    background: var(--color-available);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    min-width: 2px;
+}
+
+/* ===================================
+   범례
+   =================================== */
+.legend {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    font-weight: 500;
+}
+
+/* ===================================
+   하단 버튼 바
+   =================================== */
+.bottom-bar {
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* ===================================
+   기타
+   =================================== */
+.loading {
+    text-align: center;
+    color: #9ca3af;
+    padding: 40px;
+}
+
+.error, .no-data {
+    text-align: center;
+    color: #ef4444;
+    padding: 20px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange - 결과 확인</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1 class="logo">🍊 Orange</h1>
+        <h2 class="room-title" th:text="${room.title}"></h2>
+        <p class="result-subtitle">날짜별 가능 인원을 확인하세요</p>
+    </header>
+
+    <!-- 범례 -->
+    <div class="legend">
+        <span class="legend-item" style="color:#22c55e">■ 많이 가능</span>
+        <span class="legend-item" style="color:#fbbf24">■ 일부 가능</span>
+        <span class="legend-item" style="color:#ef4444">■ 대부분 불가능</span>
+    </div>
+
+    <!-- 결과 달력 (JS가 동적 렌더링) -->
+    <div class="calendar-wrapper" id="resultCalendar">
+        <p class="loading">결과를 불러오는 중...</p>
+    </div>
+
+    <!-- 날짜별 상세 집계 테이블 -->
+    <div class="result-table-wrapper" id="resultTableWrapper"></div>
+
+    <div class="bottom-bar">
+        <a th:href="@{'/room/' + ${room.roomCode}}" class="btn-secondary">달력으로 돌아가기</a>
+    </div>
+
+</div>
+
+<script th:inline="javascript">
+    const ROOM_CODE  = /*[[${room.roomCode}]]*/ '';
+    const START_DATE = /*[[${room.startDate}]]*/ '';
+    const END_DATE   = /*[[${room.endDate}]]*/ '';
+</script>
+
+<script th:src="@{/js/result.js}"></script>
+
+</body>
+</html>

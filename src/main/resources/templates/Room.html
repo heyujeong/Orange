@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange - 날짜 선택</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- ❌ 여기에 script 태그 있으면 안 돼요 -->
+</head>
+<body>
+
+<!-- 닉네임 입력 모달 -->
+<div class="modal-overlay" id="nicknameModal">
+    <div class="modal">
+        <h2>닉네임을 입력하세요</h2>
+        <p>달력에 응답하려면 닉네임이 필요해요</p>
+        <input type="text" id="nicknameInput" placeholder="예) 홍길동" maxlength="20">
+        <button class="btn-primary" onclick="submitNickname()">입장하기</button>
+    </div>
+</div>
+
+<div class="container">
+    <header class="header">
+        <h1 class="logo">🍊 Orange</h1>
+        <h2 class="room-title" th:text="${room.title}"></h2>
+        <p class="nickname-display" id="nicknameDisplay"></p>
+    </header>
+
+    <div class="legend">
+        <span class="legend-item available">🟢 가능</span>
+        <span class="legend-item unavailable">🔴 불가능</span>
+        <span class="legend-item none">⬜ 미선택</span>
+    </div>
+
+    <div class="calendar-wrapper" id="calendarWrapper"></div>
+
+    <div class="bottom-bar">
+        <a th:href="@{'/room/' + ${room.roomCode} + '/result'}" class="btn-secondary">결과 확인하기 📊</a>
+    </div>
+</div>
+
+<!-- ✅ JS는 반드시 </body> 바로 위에 이 순서대로 -->
+<script th:inline="javascript">
+    const ROOM_CODE  = /*[[${room.roomCode}]]*/ '';
+    const START_DATE = /*[[${room.startDate}]]*/ '';
+    const END_DATE   = /*[[${room.endDate}]]*/ '';
+</script>
+<script th:src="@{/js/calendar.js}"></script>
+
+</body>
+</html>

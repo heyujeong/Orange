@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange - 날짜 정하기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- 로고 / 헤더 -->
+    <header class="header">
+        <h1 class="logo">🍊 Orange</h1>
+        <p class="subtitle">친구들과 만날 날짜를 쉽게 정해보세요</p>
+    </header>
+
+    <!-- 방 생성 폼 -->
+    <!--
+        th:action: Thymeleaf가 컨텍스트 경로 포함한 URL 자동 생성
+        th:object: 폼과 RoomCreateRequest DTO를 바인딩
+    -->
+    <form class="create-form" th:action="@{/room/create}" th:object="${roomCreateRequest}" method="post">
+
+        <div class="form-group">
+            <label for="title">모임 이름</label>
+            <!-- th:field: DTO의 title 필드와 자동 연결 (id, name 자동 설정) -->
+            <input type="text"
+                   th:field="*{title}"
+                   id="title"
+                   placeholder="예) 5월 MT 날짜 정해요"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label>날짜 범위 선택</label>
+            <div class="date-range">
+                <input type="date"
+                       th:field="*{startDate}"
+                       id="startDate"
+                       required>
+                <span class="date-separator">~</span>
+                <input type="date"
+                       th:field="*{endDate}"
+                       id="endDate"
+                       required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary">방 만들기 🚀</button>
+
+    </form>
+
+</div>
+
+<script>
+    // 시작일이 선택되면 종료일 최솟값을 시작일로 설정 (종료일 > 시작일 보장)
+    document.getElementById('startDate').addEventListener('change', function() {
+        document.getElementById('endDate').min = this.value;
+    });
+
+    // 오늘 이전 날짜 선택 불가
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('startDate').min = today;
+    document.getElementById('endDate').min = today;
+</script>
+
+</body>
+</html>
