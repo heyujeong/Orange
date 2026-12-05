@@ -1,7 +1,7 @@
 # 🍊 Orange
 회원가입 없이 공유 링크로 날짜를 취합하는 일정 조율 웹 서비스입니다.
 <!--![image](doc/images/orange_1.png) ![image](doc/images/orange.png)-->
-<img src="doc/images/orange_1.png" length="200" alt="대체 텍스트"><img src="doc/images/orange.png" length="200" alt="대체 텍스트">
+<img src="doc/images/orange_1.png" length="100" alt="대체 텍스트"><img src="doc/images/orange.png" length="100" alt="대체 텍스트">
 
 ****'우리, 못 만난 지 얼마나 오랜 지... 어? Orange!'****          
 한 해가 지날수록 점점 친구들과의 약속잡기가 어려워지는 요즘입니다. '나 그때 시간이 안돼' , '이번달은 아마 안될 것 같은데' , '그냥 다음번에 보자'. 카톡대화창에는 흩어진 약속만 존재합니다. 
