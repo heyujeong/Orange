@@ -1,7 +1,7 @@
 # 🍊 Orange
 회원가입 없이 공유 링크로 날짜를 취합하는 일정 조율 웹 서비스입니다.
->  개발 기간: [2026.07 ~ 2026.08]
->  인원/역할: [1인/기획, 백엔드, 화면]
+> 개발 기간: [2026.07 ~ 2026.08] 
+> 인원/역할: [1인/기획, 백엔드, 화면]
   
 <!--![image](doc/images/orange_1.png) ![image](doc/images/orange.png)-->
 <img src="doc/images/orange_1.png" width="400" alt="대체 텍스트"><img src="doc/images/orange.png" width="360" alt="대체 텍스트">
